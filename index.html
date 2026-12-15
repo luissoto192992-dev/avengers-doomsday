@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Transmisión Entrante · Avengers: Doomsday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="phone-stage theme-rojo" id="phoneStage" data-theme="rojo">
+
+    <!-- CAPA CINEMATOGRÁFICA GLOBAL: VIÑETA DE CINE + BARRAS ANAMÓRFICAS + DESTELLO -->
+    <div class="cinema-vignette-global" aria-hidden="true"></div>
+    <div class="cinema-letterbox top" id="cinemaBarTop" aria-hidden="true"></div>
+    <div class="cinema-letterbox bottom" id="cinemaBarBottom" aria-hidden="true"></div>
+    <div class="cinema-cut-overlay" id="cinemaCutOverlay" aria-hidden="true">
+      <div class="cinema-anamorphic-flare"></div>
+    </div>
+
+    <!-- ===================================================================
+         PANTALLA -1: BOTÓN OSCURO "INICIAR" (ESTILO ESTRENO IMAX)
+         =================================================================== -->
+    <div class="pre-intro-overlay" id="preIntroOverlay">
+      <div class="pre-intro-ambient" aria-hidden="true"></div>
+      <div class="pre-intro-flare-line" aria-hidden="true"></div>
+      <div class="pre-intro-stack">
+        <div class="pre-intro-eyebrow">EXPERIENCIA CINEMATOGRÁFICA · SONIDO ACTIVADO</div>
+        <button class="pre-intro-btn" id="btnPreIntroStart" type="button">
+          <span class="pre-intro-btn-dot"></span>
+          <span>INICIAR</span>
+        </button>
+        <div class="pre-intro-hint">SUBE EL VOLUMEN PARA COMENZAR</div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         PANTALLA -0.7: VIDEO CINEMATOGRÁFICO (SIN PAUSA, SIN RETROCEDER)
+         =================================================================== -->
+    <div class="intro-video-overlay" id="introVideoOverlay" aria-hidden="true">
+      <video
+        id="introCinemaVideo"
+        class="intro-cinema-video"
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        disablePictureInPicture
+        controlsList="nodownload noplaybackrate noremoteplayback"
+        src="PATY.mp4"
+      ></video>
+      <div class="intro-video-shield" aria-hidden="true"></div>
+    </div>
+
+    <!-- ===================================================================
+         CINEMÁTICA POST-TICKET (AL CORTAR EL TALÓN — SIN PAUSA NI RETROCEDER)
+         =================================================================== -->
+    <div class="intro-video-overlay" id="ticketVideoOverlay" aria-hidden="true">
+      <video
+        id="ticketCinemaVideo"
+        class="intro-cinema-video"
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        disablePictureInPicture
+        controlsList="nodownload noplaybackrate noremoteplayback"
+        src="POSCREDITOS.mp4"
+      ></video>
+      <div class="intro-video-shield" aria-hidden="true"></div>
+    </div>
+
+    <!-- ===================================================================
+         PANTALLA -0.4: PANTALLA DE "CARGANDO" CINEMATOGRÁFICA
+         =================================================================== -->
+    <div class="loading-overlay" id="loadingOverlay" aria-hidden="true">
+      <div class="loading-bg-grid"></div>
+      <div class="loading-anamorphic-beam" aria-hidden="true"></div>
+      <div class="loading-box">
+        <div class="loading-spinner-3d" aria-hidden="true">
+          <span class="loading-ring outer"></span>
+          <span class="loading-ring inner"></span>
+          <span class="loading-core-dot"></span>
+        </div>
+        <div class="loading-title" id="loadingTitle">CARGANDO...</div>
+        <div class="loading-status" id="loadingStatusText">DESCIFRANDO SEÑAL MULTIVERSAL</div>
+        <div class="loading-bar-track">
+          <div class="loading-bar-fill" id="loadingBarFill"></div>
+        </div>
+        <div class="loading-percent-row">
+          <span>SISTEMA ACTIVO</span>
+          <span id="loadingPercent">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         PANTALLA 0: INICIO CINEMATOGRÁFICO (FONDO CÓSMICO 100% OPACO SIN MÁSCARA)
+         =================================================================== -->
+    <div class="intro-overlay intro-standby" id="introOverlay">
+      <div class="intro-cosmic-bg" aria-hidden="true"></div>
+      <div class="intro-bg-grid"></div>
+      <div class="intro-3d-floor" aria-hidden="true"></div>
+      <div class="intro-cinema-bar top" aria-hidden="true">
+        <span>MULTIVERSO 2026 · PRESENTA</span>
+        <span>IMAX 3D</span>
+      </div>
+      <div class="intro-cinema-bar bottom" aria-hidden="true">
+        <span>AVENGERS: DOOMSDAY</span>
+        <span>TRANSMISIÓN CLASIFICADA</span>
+      </div>
+
+      <div class="intro-orb-glow"></div>
+      <div class="intro-anamorphic-streak" aria-hidden="true"></div>
+
+      <!-- PORTAL DE ENERGÍA 3D PURO (SIN MÁSCARA) -->
+      <div class="intro-doom-stage">
+        <div class="intro-ring doom-portal-ring">
+          <span class="intro-ring-orbit"></span>
+          <span class="intro-ring-orbit inner"></span>
+          <span class="intro-ring-orbit rune-ring"></span>
+          <div class="intro-energy-core" aria-hidden="true">
+            <div class="intro-energy-diamond"></div>
+            <div class="intro-energy-spark"></div>
+          </div>
+        </div>
+
+        <div class="intro-doom-quote-box">
+          <div class="intro-doom-speaker">DOCTOR DOOM · INTERCEPCIÓN ACTIVA</div>
+          <div class="intro-doom-quote">«VENGO A RECOLECTARTE...»</div>
+        </div>
+      </div>
+
+      <div class="intro-kicker" id="introKicker">LLAMADA ENTRANTE · LUIS</div>
+      <h2 class="intro-title">Tienes un mensaje de <span id="introSenderName">Luis</span></h2>
+      <p class="intro-sub">¿Estas lista?</p>
+
+      <div class="intro-meta-pill">
+        <span class="live-dot"></span>
+        <span>SEÑAL ENCRIPTADA · MULTIVERSO 2026</span>
+      </div>
+
+      <button class="intro-start-btn" id="btnStartTransmission" type="button">
+        ¡EMPIEZA LA ACCION! 🔊
+      </button>
+    </div>
+
+    <!-- ===================================================================
+         PANTALLA 0.5: SELECTOR DE ESTILO (MÁSCARAS REALES), VOZ Y MÚSICA
+         =================================================================== -->
+    <div class="setup-overlay" id="setupOverlay">
+      <div class="intro-bg-grid"></div>
+      <div class="setup-card">
+        <div class="setup-kicker">PREPARANDO TRANSMISIÓN</div>
+        <h2 class="setup-title">Personaliza tu experiencia</h2>
+        <p class="setup-sub">Elige tu armadura, la voz y la banda sonora</p>
+
+        <!-- PASO 1: ESTILOS CON TUS IMÁGENES REALES DE MÁSCARAS -->
+        <div class="setup-step-label">1. ELIGE EL ESTILO</div>
+        <div class="theme-picker-grid" id="setupThemeGrid">
+          <!-- ROJO: IRON MAN -->
+          <button type="button" class="theme-card active" data-theme-choice="rojo" aria-label="Estilo Rojo Iron Man">
+            <div class="mask-showcase rojo">
+              <div class="mask-aura"></div>
+              <img src="MASCARA IROMAN.png" alt="Máscara Iron Man" class="hero-mask-img" />
+            </div>
+            <div class="theme-color-bar rojo"></div>
+            <div class="theme-card-name">ROJO</div>
+            <div class="theme-card-sub">Iron Man</div>
+            <span class="card-check-badge">✓</span>
+          </button>
+
+          <!-- VERDE: DOCTOR DOOM -->
+          <button type="button" class="theme-card" data-theme-choice="verde" aria-label="Estilo Verde Doctor Doom">
+            <div class="mask-showcase verde">
+              <div class="mask-aura"></div>
+              <img src="MASCARA DOM.jpg" alt="Máscara Doctor Doom" class="hero-mask-img" />
+            </div>
+            <div class="theme-color-bar verde"></div>
+            <div class="theme-card-name">VERDE</div>
+            <div class="theme-card-sub">Doctor Doom</div>
+            <span class="card-check-badge">✓</span>
+          </button>
+
+          <!-- AZUL: CAPITÁN AMÉRICA -->
+          <button type="button" class="theme-card" data-theme-choice="azul" aria-label="Estilo Azul Capitán América">
+            <div class="mask-showcase azul">
+              <div class="mask-aura"></div>
+              <img src="MASCARA CAP.png" alt="Máscara Capitán América" class="hero-mask-img" />
+            </div>
+            <div class="theme-color-bar azul"></div>
+            <div class="theme-card-name">AZUL</div>
+            <div class="theme-card-sub">Capitán América</div>
+            <span class="card-check-badge">✓</span>
+          </button>
+        </div>
+
+        <!-- PASO 2: 3 VOCES (TONY STARK, DOCTOR DOOM, CAPITÁN AMÉRICA) -->
+        <div class="setup-step-label">2. ELIGE LA VOZ</div>
+        <div class="voice-picker-grid three-cols" id="setupVoiceGrid">
+          <button type="button" class="voice-card" data-voice-choice="stark">
+            <div class="voice-avatar-wrap">
+              <img src="MASCARA IROMAN.png" alt="Tony Stark" class="voice-avatar-img" />
+            </div>
+            <div class="voice-card-info">
+              <strong>TONY STARK</strong>
+              <span>Carismática</span>
+            </div>
+            <span class="voice-check">✓</span>
+          </button>
+
+          <button type="button" class="voice-card active" data-voice-choice="doom">
+            <div class="voice-avatar-wrap">
+              <img src="MASCARA DOM.jpg" alt="Doctor Doom" class="voice-avatar-img" />
+            </div>
+            <div class="voice-card-info">
+              <strong>DR. DOOM</strong>
+              <span>Metálica</span>
+            </div>
+            <span class="voice-check">✓</span>
+          </button>
+
+          <button type="button" class="voice-card" data-voice-choice="cap">
+            <div class="voice-avatar-wrap">
+              <img src="MASCARA CAP.png" alt="Capitán América" class="voice-avatar-img" />
+            </div>
+            <div class="voice-card-info">
+              <strong>CAPITÁN</strong>
+              <span>Heroica</span>
+            </div>
+            <span class="voice-check">✓</span>
+          </button>
+        </div>
+
+        <!-- PASO 3: 2 TIPOS DE MÚSICA DE FONDO -->
+        <div class="setup-step-label">3. ELIGE LA MÚSICA DE FONDO</div>
+        <div class="music-picker-grid" id="setupMusicGrid">
+          <button type="button" class="music-card active" data-music-choice="musica1">
+            <div class="music-card-icon">🎵</div>
+            <div class="music-card-info">
+              <strong>MÚSICA 1</strong>
+              <span>Banda sonora épica</span>
+            </div>
+            <span class="voice-check">✓</span>
+          </button>
+
+          <button type="button" class="music-card" data-music-choice="musica2">
+            <div class="music-card-icon">🎧</div>
+            <div class="music-card-info">
+              <strong>MÚSICA 2</strong>
+              <span>Pista alternativa</span>
+            </div>
+            <span class="voice-check">✓</span>
+          </button>
+        </div>
+
+        <button class="intro-start-btn setup-launch-btn" id="btnConfirmSetup" type="button">
+          INICIAR TRANSMISIÓN 🚀
+        </button>
+      </div>
+    </div>
+
+    <!-- MOTOR 3D REAL EN GPU (THREE.JS WEBGL + SHADERS GLSL) + CAPA DE EFECTOS -->
+    <canvas id="webgl3DCanvas"></canvas>
+    <canvas id="particlesCanvas"></canvas>
+
+    <!-- Barra superior fija: progreso de 4 segmentos + botones -->
+    <div class="top-chrome">
+      <div class="progress-segments">
+        <div class="progress-track"><div class="progress-fill" id="prog0"></div></div>
+        <div class="progress-track"><div class="progress-fill" id="prog1"></div></div>
+        <div class="progress-track"><div class="progress-fill" id="prog2"></div></div>
+        <div class="progress-track"><div class="progress-fill" id="prog3"></div></div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-circle-btn" id="btnCustomize" type="button" title="Configuración y estilos" aria-label="Abrir configuración">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+
+        <div class="active-theme-pill" id="activeThemePill" title="Toca para cambiar estilo, voz o música">
+          <span class="theme-pill-dot"></span>
+          <span id="activeThemeLabel">IRON MAN</span>
+          <span class="pill-sep">·</span>
+          <span id="activeVoiceLabel">DOOM</span>
+          <span class="pill-sep">·</span>
+          <span id="activeMusicLabel">M1</span>
+        </div>
+
+        <button class="icon-circle-btn" id="btnSound" type="button" title="Activar o silenciar audio" aria-label="Activar o silenciar audio">
+          <svg id="iconSoundOff" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg id="iconSoundOn" style="display:none;" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         ESCENA 1: VISOR HUD TÁCTICO / TRANSMISIÓN ENTRANTE
+         =================================================================== -->
+    <section class="scene active" id="scene-hud">
+      <div class="hud-scanlines"></div>
+      <div class="hud-sweep-beam"></div>
+      <div class="hud-visor-frame">
+        <span class="hud-corner tl"></span>
+        <span class="hud-corner tr"></span>
+        <span class="hud-corner bl"></span>
+        <span class="hud-corner br"></span>
+      </div>
+
+      <div>
+        <div class="hud-compass-wrap">
+          <div class="hud-compass">O · NO · NNO · N · NNE · NE · E</div>
+          <div class="hud-compass-caret">▲</div>
+        </div>
+
+        <div class="hud-telemetry-row">
+          <div class="hud-panel">
+            <div class="hud-panel-title" id="hudReactorTitle">REACTOR ARC</div>
+            <div>PRODUCCION: <strong class="hud-val-accent" id="hudOutputVal">100%</strong></div>
+            <div>SISTEMA: <span id="hudCoreStatus">ESTABLE</span></div>
+            <div class="hud-bars">
+              <span class="hud-bar-seg"></span>
+              <span class="hud-bar-seg"></span>
+              <span class="hud-bar-seg"></span>
+              <span class="hud-bar-seg warn"></span>
+              <span class="hud-bar-seg crit"></span>
+            </div>
+          </div>
+
+          <div class="hud-panel right">
+            <div class="hud-panel-title">ESTADO DEL TRAJE</div>
+            <div>ENERGIA <strong class="hud-val-ok">100%</strong></div>
+            <div>TEMPERATURA <strong class="hud-val-accent" id="hudTempVal">40.5°C</strong></div>
+            <div>OXIGENO <strong class="hud-val-ok">1000%</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-center" id="hudCenterCard">
+        <div class="hud-transmission-row">
+          <div class="hud-transmission-badge">
+            <span class="live-dot"></span>
+            <span id="hudSenderBadge">LLAMADA ENTRANTE DE LUIS</span>
+          </div>
+          <span class="hud-voice-tag" id="hudVoiceTag">🎭 DOOM</span>
+        </div>
+
+        <div class="voice-wave" id="voiceWave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="hud-message-text">
+          <span id="typedText"></span><span class="typing-cursor" id="typingCursor"></span>
+        </div>
+
+        <div class="hud-signature" id="hudSignature">— LUIS</div>
+
+        <button class="hud-audio-cta" id="btnPlayVoiceHud" type="button">
+          <span>🔊</span>
+          <span id="hudAudioCtaLabel">ESCUCHAR VOZ Y MÚSICA</span>
+        </button>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="hud-weapons">
+          <strong>ARMAMENTO</strong>
+          MICRO MISILES: ¿LISTO?<br />
+          OBJETIVO: TARJETA STARK
+        </div>
+        <button class="tap-continue-btn" id="btnHudContinue" type="button">
+          TOCA PARA CONTINUAR ›
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ESCENA 2: TRANSICIÓN CINEMÁTICA CON VOZ SINCRONIZADA
+         =================================================================== -->
+    <section class="scene" id="scene-transition">
+      <div class="transition-vignette"></div>
+      <div class="trans-flare-sweep" aria-hidden="true"></div>
+      <div class="transition-stack">
+        <div class="trans-line" id="transLine1">UNA CITA.</div>
+        <div class="trans-line" id="transLine2">UNA PELÍCULA.</div>
+        <div class="trans-line gold" id="transLine3">TÚ Y YO.</div>
+        <div class="trans-audio-indicator" id="transAudioIndicator">
+          <span class="mini-eq"><i></i><i></i><i></i><i></i></span>
+          <span id="transVoiceCaption">VOZ ACTIVA · DOCTOR DOOM</span>
+        </div>
+      </div>
+      <button class="trans-skip" id="btnTransContinue" type="button">TOCA PARA CONTINUAR ›</button>
+    </section>
+
+    <!-- ===================================================================
+         ESCENA 3: PREGUNTA INTERACTIVA
+         =================================================================== -->
+    <section class="scene" id="scene-question">
+      <div class="question-hero-block">
+        <div class="arc-emblem-wrap" id="arcEmblemWrap">
+          <svg class="arc-emblem-svg" viewBox="0 0 160 160" fill="none">
+            <circle cx="80" cy="80" r="74" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="6 4" opacity="0.78" />
+            <circle cx="80" cy="80" r="62" stroke="var(--accent-bright)" stroke-width="2.4" opacity="0.92" />
+            <circle cx="80" cy="80" r="46" stroke="var(--accent-primary)" stroke-width="1.8" stroke-dasharray="18 8" opacity="0.9" />
+            <path d="M80 12 L80 28 M80 132 L80 148 M12 80 L28 80 M132 80 L148 80" stroke="var(--accent-bright)" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M32 32 L43 43 M117 117 L128 128 M128 32 L117 43 M43 117 L32 128" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <div class="arc-emblem-core" id="arcEmblemCore">MK 85</div>
+        </div>
+        <div class="question-eyebrow" id="questionEyebrow">INDUSTRIAS STARK</div>
+
+        <h1 class="question-title">
+          ¿QUIERES IR A VER
+          <span class="movie-highlight">AVENGERS DOOMSDAY</span>
+          CONMIGO?
+        </h1>
+        <p class="question-sub" id="questionGuestSub">Te nesesitamos Paty la Vengadora mas fuerte💪</p>
+      </div>
+
+      <div class="decision-area">
+        <button class="btn-yes" id="btnYes" type="button">SÍ, QUIEROOO JSJS 🍿</button>
+        <button class="btn-no" id="btnNo" type="button">¿SEGUR@? 🤨</button>
+      </div>
+
+      <div class="question-footer" id="questionDateFooter">Función: sáb 19 dic · 13:00</div>
+    </section>
+
+    <!-- ===================================================================
+         ESCENA 4: BOLETO 4K REALISTA + BRILLO HOLOGRÁFICO + TALÓN CORTABLE
+         =================================================================== -->
+    <section class="scene" id="scene-ticket">
+      <svg class="mystic-portal left" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+        <circle cx="110" cy="110" r="102" stroke="var(--accent)" stroke-width="2" stroke-dasharray="10 6" />
+        <circle cx="110" cy="110" r="84" stroke="var(--accent-bright)" stroke-width="2.5" stroke-dasharray="28 10" />
+        <polygon points="110,20 188,155 32,155" stroke="var(--accent)" stroke-width="1.5" opacity="0.7" />
+        <polygon points="110,200 188,65 32,65" stroke="var(--accent-bright)" stroke-width="1.5" opacity="0.7" />
+      </svg>
+      <svg class="mystic-portal right" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+        <circle cx="110" cy="110" r="102" stroke="var(--accent)" stroke-width="2" stroke-dasharray="10 6" />
+        <circle cx="110" cy="110" r="84" stroke="var(--accent-bright)" stroke-width="2.5" stroke-dasharray="28 10" />
+        <polygon points="110,20 188,155 32,155" stroke="var(--accent)" stroke-width="1.5" opacity="0.7" />
+        <polygon points="110,200 188,65 32,65" stroke="var(--accent-bright)" stroke-width="1.5" opacity="0.7" />
+      </svg>
+
+      <div class="printer-slot"></div>
+
+      <div class="ticket-stage" id="ticketStage">
+        <div class="ticket-wrapper" id="ticketWrapper">
+          <div class="ticket-holo-glare" id="ticketHoloGlare"></div>
+
+          <div class="ticket-body ticket-body-4k">
+            <img
+              src="IMAGEN.png"
+              alt="Boleto VIP 4K Vengadores: Doomsday"
+              class="ticket-4k-img"
+              id="ticketPosterImg"
+              onerror="if(!this.dataset.fb1){this.dataset.fb1='1'; this.src='boleto_doomsday_4k.png';}else if(!this.dataset.fb2){this.dataset.fb2='1'; this.src='poster_doomsday.jpg';}"
+            />
+          </div>
+
+          <div class="ticket-perforation">
+            <span class="perf-notch left"></span>
+            <div class="perforation-line" id="perforationLine"></div>
+            <span class="perf-notch right"></span>
+          </div>
+
+          <div class="ticket-stub" id="ticketStub" role="button" tabindex="0" aria-label="Desliza hacia abajo para cortar el talón">
+            <div class="stub-barcode-col">
+              <div class="stub-header-mini">
+                <span class="stub-date" id="stubDateText">19.12</span>
+                <span class="stub-time-chip" id="stubTimeChip">13:00 · VIP</span>
+              </div>
+              <svg class="stub-barcode-svg" width="158" height="34" viewBox="0 0 168 36" fill="none" aria-hidden="true">
+                <rect x="0" y="0" width="3" height="36" fill="#ecfdf5" />
+                <rect x="5" y="0" width="1.5" height="36" fill="#ecfdf5" />
+                <rect x="9" y="0" width="4" height="36" fill="#ecfdf5" />
+                <rect x="16" y="0" width="2" height="36" fill="#ecfdf5" />
+                <rect x="21" y="0" width="5" height="36" fill="#ecfdf5" />
+                <rect x="29" y="0" width="1.5" height="36" fill="#ecfdf5" />
+                <rect x="33" y="0" width="3" height="36" fill="#ecfdf5" />
+                <rect x="39" y="0" width="2" height="36" fill="#ecfdf5" />
+                <rect x="44" y="0" width="6" height="36" fill="#ecfdf5" />
+                <rect x="53" y="0" width="2" height="36" fill="#ecfdf5" />
+                <rect x="58" y="0" width="4" height="36" fill="#ecfdf5" />
+                <rect x="65" y="0" width="1.5" height="36" fill="#ecfdf5" />
+                <rect x="70" y="0" width="3" height="36" fill="#ecfdf5" />
+                <rect x="76" y="0" width="5" height="36" fill="#ecfdf5" />
+                <rect x="84" y="0" width="2" height="36" fill="#ecfdf5" />
+                <rect x="89" y="0" width="3.5" height="36" fill="#ecfdf5" />
+                <rect x="96" y="0" width="1.5" height="36" fill="#ecfdf5" />
+                <rect x="101" y="0" width="4" height="36" fill="#ecfdf5" />
+                <rect x="108" y="0" width="2" height="36" fill="#ecfdf5" />
+                <rect x="113" y="0" width="5" height="36" fill="#ecfdf5" />
+                <rect x="121" y="0" width="2" height="36" fill="#ecfdf5" />
+                <rect x="126" y="0" width="4" height="36" fill="#ecfdf5" />
+                <rect x="133" y="0" width="1.5" height="36" fill="#ecfdf5" />
+                <rect x="138" y="0" width="3" height="36" fill="#ecfdf5" />
+                <rect x="144" y="0" width="5" height="36" fill="#ecfdf5" />
+                <rect x="152" y="0" width="2" height="36" fill="#ecfdf5" />
+                <rect x="157" y="0" width="4" height="36" fill="#ecfdf5" />
+                <rect x="164" y="0" width="3" height="36" fill="#ecfdf5" />
+              </svg>
+              <div class="stub-code" id="stubCodeLabel">DOOMSDAY · VIP-85 · PATY</div>
+            </div>
+
+            <div class="stub-qr-box" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="42" height="42" fill="none">
+                <rect width="36" height="36" rx="4" fill="#ffffff" />
+                <rect x="3" y="3" width="10" height="10" stroke="#06120e" stroke-width="2" />
+                <rect x="6" y="6" width="4" height="4" fill="#06120e" />
+                <rect x="23" y="3" width="10" height="10" stroke="#06120e" stroke-width="2" />
+                <rect x="26" y="6" width="4" height="4" fill="#06120e" />
+                <rect x="3" y="23" width="10" height="10" stroke="#06120e" stroke-width="2" />
+                <rect x="6" y="26" width="4" height="4" fill="#06120e" />
+                <rect x="16" y="4" width="3" height="3" fill="#06120e" />
+                <rect x="16" y="10" width="4" height="4" fill="#06120e" />
+                <rect x="15" y="17" width="4" height="4" fill="#06120e" />
+                <rect x="21" y="16" width="3" height="3" fill="#06120e" />
+                <rect x="27" y="16" width="5" height="3" fill="#06120e" />
+                <rect x="16" y="24" width="3" height="5" fill="#06120e" />
+                <rect x="22" y="22" width="4" height="4" fill="#06120e" />
+                <rect x="28" y="22" width="4" height="3" fill="#06120e" />
+                <rect x="23" y="29" width="5" height="3" fill="#06120e" />
+                <rect x="30" y="27" width="3" height="5" fill="#06120e" />
+                <rect x="4" y="16" width="5" height="3" fill="#06120e" />
+                <rect x="11" y="16" width="2" height="4" fill="#06120e" />
+              </svg>
+            </div>
+
+            <div class="stub-seal">
+              <span>SOLO EN</span>
+              <span class="stub-seal-main">CINES</span>
+              <span>• 2026 •</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tear-hint-box">
+        <div class="tear-hint-pill">✂️ Desliza el talón hacia abajo para cortarlo</div>
+        <button class="tear-fallback-btn" id="btnTearQuick" type="button">O toca aquí para cortar el talón</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ESCENA 5: CONFIRMACIÓN FINAL, CUENTA REGRESIVA Y ACCIONES
+         =================================================================== -->
+    <section class="scene" id="scene-confirm">
+      <svg class="doom-energy-bg" viewBox="0 0 440 860" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M220 0 L195 140 L245 260 L170 430 L260 560 L200 720 L230 860" stroke="var(--accent)" stroke-width="2" opacity="0.45" />
+        <path d="M195 140 L90 210 M245 260 L370 310 M170 430 L60 500 M260 560 L385 640" stroke="var(--accent-bright)" stroke-width="1.2" opacity="0.35" />
+      </svg>
+
+      <div class="confirm-top-block">
+        <div class="torn-stub-trophy">
+          <div style="text-align:left;">
+            <div class="trophy-tag">ENTRADA VALIDADA · VIP</div>
+            <div class="stub-date" id="trophyDateText" style="font-size:17px;">19.12</div>
+            <div class="trophy-guest" id="trophyGuestText">PATY</div>
+          </div>
+          <div class="stub-seal" style="width:54px;height:54px;font-size:6.5px;">
+            <span>SOLO EN</span>
+            <span class="stub-seal-main" style="font-size:8.5px;">CINES</span>
+          </div>
+        </div>
+
+        <h2 class="confirm-headline" id="confirmHeadline">Luis ya sabe que dijiste que sí 💚</h2>
+        <p class="confirm-sub">¡Prepárate para la función!</p>
+
+        <div class="countdown-grid">
+          <div class="countdown-card">
+            <div class="countdown-num" id="cdDays">00</div>
+            <div class="countdown-label">DÍAS</div>
+          </div>
+          <div class="countdown-card">
+            <div class="countdown-num" id="cdHours">00</div>
+            <div class="countdown-label">HORAS</div>
+          </div>
+          <div class="countdown-card">
+            <div class="countdown-num" id="cdMins">00</div>
+            <div class="countdown-label">MIN</div>
+          </div>
+          <div class="countdown-card">
+            <div class="countdown-num" id="cdSecs">00</div>
+            <div class="countdown-label">SEG</div>
+          </div>
+        </div>
+        <div class="countdown-caption" id="countdownCaption">para la función</div>
+
+        <div class="mission-summary-card">
+          <div class="mission-row">
+            <span>🎬 Película</span>
+            <strong>Avengers: Doomsday</strong>
+          </div>
+          <div class="mission-row">
+            <span>📅 Fecha y hora</span>
+            <strong id="summaryDateFull">Sáb 19 Dic · 13:00</strong>
+          </div>
+          <div class="mission-row">
+            <span>🍿 Incluye</span>
+            <strong>Palomitas grandes + Asientos del medio</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="final-actions">
+        <button class="action-btn primary" id="btnDownloadTicket" type="button">🖨️ DESCARGAR BOLETO 4K PARA IMPRIMIR</button>
+        <button class="action-btn whatsapp" id="btnReplyWhatsapp" type="button">💬 RESPONDERLE A LUIS</button>
+        <button class="action-btn secondary" id="btnAddCalendar" type="button">🎬 VER TRAILER</button>
+        <button class="action-btn ghost" id="btnReplay" type="button">↺ VER LA INVITACIÓN OTRA VEZ</button>
+      </div>
+
+      <p class="legal-disclaimer" id="legalDisclaimer">
+        Invitación de regalo hecha por Luis. No es una entrada oficial: las entradas se compran en el cine.
+      </p>
+    </section>
+
+    <!-- ===================================================================
+         ARCHIVOS DE AUDIO LOCALES (2 MÚSICAS + 3 VOCES + 3 VOCES DE PRUEBA)
+         =================================================================== -->
+    <audio id="bgMusic1" preload="auto" loop src="MUSICA.mp3"></audio>
+    <audio id="bgMusic2" preload="auto" loop src="MUSICA FONDO 2.mp3"></audio>
+
+    <!-- VOCES PRINCIPALES (Escena 1 y Escena 2) -->
+    <audio id="voiceDoom1" preload="auto" src="DOOM 1.mp3"></audio>
+    <audio id="voiceDoom2" preload="auto" src="DOOM 2.mp3"></audio>
+
+    <audio id="voiceStark1" preload="auto" src="TONY 1.mp3"></audio>
+    <audio id="voiceStark2" preload="auto" src="TONY STARK 2.mp3"></audio>
+
+    <audio id="voiceCap1" preload="auto" src="CAP 1.mp3"></audio>
+    <audio id="voiceCap2" preload="auto" src="CAP 2.mp3"></audio>
+
+    <!-- VOCES DE PRUEBA (suenan al elegir voz en el selector; si no existen, usa 4.5s de la voz principal) -->
+    <audio id="voiceDoomPreview" preload="auto" src="PRUEBA DE DOOM.mp3"></audio>
+    <audio id="voiceStarkPreview" preload="auto" src="PRUEBA TONNY.mp3"></audio>
+    <audio id="voiceCapPreview" preload="auto" src="PRUEBA CAP.mp3"></audio>
+
+    <!-- VOZ OPCIONAL DE INTRO PELÍCULA ("Vengo a recolectarte") -->
+    <audio id="voiceDoomIntro" preload="auto" src="DOOM INTRO.mp3"></audio>
+  </div>
+
+  <!-- MODAL DE WHATSAPP -->
+  <div class="modal-backdrop" id="whatsappModal" role="dialog" aria-modal="true" aria-labelledby="waModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="waModalTitle">ESCRIBIRLE A LUIS 💚</h2>
+        <button class="modal-close" id="btnCloseWaModal" type="button" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="quick-replies-label">Respuestas rápidas (toca una o escribe la tuya):</div>
+      <div class="quick-replies-row" id="quickRepliesRow">
+        <button type="button" class="quick-chip" data-msg="¡Sí quiero ir a ver Avengers: Doomsday contigo, Luis! 🍿💚 Ya corté mi boleto 🎟️">¡Sí quiero! 🍿💚</button>
+        <button type="button" class="quick-chip" data-msg="¡Obvio que sí! Nos vemos el sábado 19 de diciembre a la 1:00 PM 😍🎬">Nos vemos el sáb 19 😍</button>
+        <button type="button" class="quick-chip" data-msg="Me encantó la invitación JSJS 🤩 Prepara esas palomitas grandes 🍿🔥">Me encantó JSJS 🤩</button>
+      </div>
+
+      <div class="form-group">
+        <label for="waMessageInput">Escribe tu mensaje para enviárselo por WhatsApp:</label>
+        <textarea id="waMessageInput" placeholder="Escribe aquí tu respuesta para Luis..."></textarea>
+      </div>
+      <button class="action-btn whatsapp" id="btnSendWaMessage" type="button">💬 ENVIAR POR WHATSAPP</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIGURACIÓN LIMPIO (SOLO ARMADURA, 3 VOCES Y 2 MÚSICAS) -->
+  <div class="modal-backdrop" id="customModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card config-modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">CONFIGURACIÓN DE LA INVITACIÓN</h2>
+        <button class="modal-close" id="btnCloseModal" type="button" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="config-section-title">ELIGE EL ESTILO DE ARMADURA</div>
+      <div class="theme-picker-grid" id="configThemeGrid">
+        <!-- ROJO: IRON MAN -->
+        <button type="button" class="theme-card active" data-theme-choice="rojo" aria-label="Estilo Rojo Iron Man">
+          <div class="mask-showcase rojo">
+            <div class="mask-aura"></div>
+            <img src="MASCARA IROMAN.png" alt="Máscara Iron Man" class="hero-mask-img" />
+          </div>
+          <div class="theme-color-bar rojo"></div>
+          <div class="theme-card-name">ROJO</div>
+          <div class="theme-card-sub">Iron Man</div>
+          <span class="card-check-badge">✓</span>
+        </button>
+
+        <!-- VERDE: DOCTOR DOOM -->
+        <button type="button" class="theme-card" data-theme-choice="verde" aria-label="Estilo Verde Doctor Doom">
+          <div class="mask-showcase verde">
+            <div class="mask-aura"></div>
+            <img src="MASCARA DOM.jpg" alt="Máscara Doctor Doom" class="hero-mask-img" />
+          </div>
+          <div class="theme-color-bar verde"></div>
+          <div class="theme-card-name">VERDE</div>
+          <div class="theme-card-sub">Doctor Doom</div>
+          <span class="card-check-badge">✓</span>
+        </button>
+
+        <!-- AZUL: CAPITÁN AMÉRICA -->
+        <button type="button" class="theme-card" data-theme-choice="azul" aria-label="Estilo Azul Capitán América">
+          <div class="mask-showcase azul">
+            <div class="mask-aura"></div>
+            <img src="MASCARA CAP.png" alt="Máscara Capitán América" class="hero-mask-img" />
+          </div>
+          <div class="theme-color-bar azul"></div>
+          <div class="theme-card-name">AZUL</div>
+          <div class="theme-card-sub">Capitán América</div>
+          <span class="card-check-badge">✓</span>
+        </button>
+      </div>
+
+      <div class="config-section-title">ELIGE LA VOZ</div>
+      <div class="voice-picker-grid three-cols" id="configVoiceGrid">
+        <button type="button" class="voice-card" data-voice-choice="stark">
+          <div class="voice-avatar-wrap">
+            <img src="MASCARA IROMAN.png" alt="Tony Stark" class="voice-avatar-img" />
+          </div>
+          <div class="voice-card-info">
+            <strong>TONY STARK</strong>
+            <span>Carismática</span>
+          </div>
+          <span class="voice-check">✓</span>
+        </button>
+
+        <button type="button" class="voice-card active" data-voice-choice="doom">
+          <div class="voice-avatar-wrap">
+            <img src="MASCARA DOM.jpg" alt="Doctor Doom" class="voice-avatar-img" />
+          </div>
+          <div class="voice-card-info">
+            <strong>DR. DOOM</strong>
+            <span>Metálica</span>
+          </div>
+          <span class="voice-check">✓</span>
+        </button>
+
+        <button type="button" class="voice-card" data-voice-choice="cap">
+          <div class="voice-avatar-wrap">
+            <img src="MASCARA CAP.png" alt="Capitán América" class="voice-avatar-img" />
+          </div>
+          <div class="voice-card-info">
+            <strong>CAPITÁN</strong>
+            <span>Heroica</span>
+          </div>
+          <span class="voice-check">✓</span>
+        </button>
+      </div>
+
+      <div class="config-section-title">ELIGE LA MÚSICA DE FONDO</div>
+      <div class="music-picker-grid" id="configMusicGrid">
+        <button type="button" class="music-card active" data-music-choice="musica1">
+          <div class="music-card-icon">🎵</div>
+          <div class="music-card-info">
+            <strong>MÚSICA 1</strong>
+            <span>Banda sonora épica</span>
+          </div>
+          <span class="voice-check">✓</span>
+        </button>
+
+        <button type="button" class="music-card" data-music-choice="musica2">
+          <div class="music-card-icon">🎧</div>
+          <div class="music-card-info">
+            <strong>MÚSICA 2</strong>
+            <span>Pista alternativa</span>
+          </div>
+          <span class="voice-check">✓</span>
+        </button>
+      </div>
+
+      <button class="action-btn primary" id="btnSaveCustom" type="button">LISTO ✨</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+
+  <!-- THREE.JS (WEBGL 3D REAL EN GPU) + MOTOR CINEMATOGRÁFICO -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
